@@ -15,11 +15,18 @@
             --ink: #1a2530;
             --muted: #5f6f80;
             --line: #d9e1e8;
+            --line-strong: #c8d3dd;
             --brand: #1f5f8b;
             --brand-deep: #16496b;
             --brand-soft: #e8f0f6;
+            --navy-soft: #edf3f8;
             --accent: #8a5a24;
+            --success: #1f6b4f;
+            --success-soft: #e8f5ee;
+            --warning: #9a6700;
+            --warning-soft: #fff4db;
             --danger: #b91c1c;
+            --danger-soft: #fdecec;
             --shadow-lg: 0 14px 28px rgba(27, 39, 51, 0.07);
             --shadow-md: 0 6px 18px rgba(27, 39, 51, 0.05);
             --radius-xl: 18px;
@@ -81,20 +88,28 @@
             align-self: start;
             height: 100vh;
             padding: 18px 16px;
-            background: #f6f8fa;
+            background: linear-gradient(180deg, #f6f8fa 0%, #eef3f7 100%);
             border-right: 1px solid var(--line);
+            overflow-y: auto;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .sidebar::-webkit-scrollbar {
+            display: none;
         }
         .sidebar-inner {
             display: grid;
             gap: 18px;
-            height: 100%;
-            grid-template-rows: auto 1fr;
+            min-height: 100%;
+            grid-template-rows: auto 1fr auto;
         }
         .sidebar-brand {
             display: grid;
             gap: 4px;
-            padding: 4px 6px 10px;
-            border-bottom: 1px solid var(--line);
+            padding: 10px 12px 14px;
+            background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+            border: 1px solid var(--line);
+            border-radius: 14px;
         }
         .sidebar-footer {
             margin-top: auto;
@@ -107,6 +122,7 @@
             display: grid;
             gap: 4px;
             align-content: start;
+            min-height: 0;
         }
         .nav-group-label {
             color: var(--muted);
@@ -114,16 +130,16 @@
             font-weight: 800;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            padding: 2px 10px 8px;
+            padding: 8px 10px 8px;
         }
         .nav-link {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            padding: 11px 12px;
+            padding: 13px 14px;
             border: 1px solid transparent;
-            border-radius: 10px;
+            border-radius: 12px;
             font-weight: 700;
             color: var(--muted);
             transition: 0.18s ease;
@@ -132,17 +148,17 @@
         .nav-link:focus-visible {
             color: var(--ink);
             background: #ffffff;
-            border-color: #dbe4eb;
+            border-color: var(--line-strong);
         }
         .nav-link.nav-active {
             color: var(--brand);
-            background: #ffffff;
-            border-color: #cddae5;
-            box-shadow: 0 3px 10px rgba(27, 39, 51, 0.05);
+            background: linear-gradient(180deg, #ffffff 0%, var(--navy-soft) 100%);
+            border-color: #bdd0df;
+            box-shadow: 0 6px 14px rgba(27, 39, 51, 0.06);
         }
         .nav-link-text {
             display: grid;
-            gap: 2px;
+            gap: 3px;
         }
         .nav-link-text strong {
             font-size: 1rem;
@@ -150,7 +166,7 @@
         .nav-link-text span {
             font-size: 0.82rem;
             color: inherit;
-            opacity: 0.85;
+            opacity: 0.75;
         }
         .nav-badge {
             display: inline-flex;
@@ -159,7 +175,7 @@
             min-width: 28px;
             padding: 4px 8px;
             border-radius: 999px;
-            background: var(--brand-soft);
+            background: #edf3f8;
             color: var(--brand);
             font-size: 0.76rem;
             font-weight: 800;
@@ -198,8 +214,8 @@
             gap: 16px;
             margin: 14px 20px 0;
             padding: 14px 18px;
-            background: #ffffff;
-            border: 1px solid var(--line);
+            background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+            border: 1px solid var(--line-strong);
             border-radius: 14px;
             box-shadow: 0 4px 14px rgba(27, 39, 51, 0.05);
         }
@@ -257,7 +273,7 @@
         }
         .hero {
             background: var(--panel);
-            border: 1px solid var(--line);
+            border: 1px solid var(--line-strong);
             border-radius: var(--radius-xl);
             padding: 26px 28px;
             box-shadow: var(--shadow-lg);
@@ -279,7 +295,7 @@
         }
         .card {
             background: var(--panel-strong);
-            border: 1px solid var(--line);
+            border: 1px solid var(--line-strong);
             border-radius: var(--radius-lg);
             padding: 20px;
             box-shadow: var(--shadow-md);
@@ -288,7 +304,7 @@
             width: 100%;
             border-collapse: collapse;
             background: white;
-            border: 1px solid var(--line);
+            border: 1px solid var(--line-strong);
             border-radius: 12px;
             overflow: hidden;
         }
@@ -303,7 +319,10 @@
             font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            background: #f4f7f9;
+            background: #eef3f7;
+        }
+        tbody tr:nth-child(even) {
+            background: #fbfcfd;
         }
         .actions {
             display: flex;
@@ -388,10 +407,35 @@
             padding: 9px 12px;
             border-radius: 8px;
             background: #f4f7f9;
-            border: 1px solid #dbe4eb;
+            border: 1px solid var(--line-strong);
             color: var(--muted);
             font-size: 0.9rem;
             font-weight: 700;
+        }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            border: 1px solid transparent;
+        }
+        .status-pill.success {
+            background: var(--success-soft);
+            color: var(--success);
+            border-color: #cce6d7;
+        }
+        .status-pill.warning {
+            background: var(--warning-soft);
+            color: var(--warning);
+            border-color: #f0ddb0;
+        }
+        .status-pill.danger {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: #f3c9c9;
         }
         .section-head {
             display: flex;
@@ -582,6 +626,13 @@
                             </span>
                             <span class="nav-badge">CRM</span>
                         </a>
+                        <a href="<?php echo e(route('reports.index')); ?>" class="nav-link <?php echo e(request()->routeIs('reports.*') ? 'nav-active' : ''); ?>">
+                            <span class="nav-link-text">
+                                <strong>Reports</strong>
+                                <span>Sales and stock view</span>
+                            </span>
+                            <span class="nav-badge">View</span>
+                        </a>
 
                         <?php if(auth()->user()->role === 'admin'): ?>
                             <div class="nav-group-label" style="padding-top: 14px;">Administration</div>
@@ -613,7 +664,25 @@
                         <div class="topbar-left">
                             <button class="menu-toggle" id="sidebarToggle" type="button" aria-label="Open navigation" aria-controls="appSidebar" aria-expanded="false">☰</button>
                             <div class="topbar-title">
-                                <strong><?php echo e(ucfirst(str_replace('.', ' ', Route::currentRouteName() ?? 'dashboard'))); ?></strong>
+                                <?php
+                                    $pageTitles = [
+                                        'dashboard' => 'Dashboard',
+                                        'sales.create' => 'New Sale',
+                                        'sales.index' => 'Sales',
+                                        'sales.show' => 'Sale Details',
+                                        'products.index' => 'Products',
+                                        'products.create' => 'Add Product',
+                                        'products.edit' => 'Edit Product',
+                                        'products.import.form' => 'Import Price List',
+                                        'customers.index' => 'Customers',
+                                        'customers.create' => 'Add Customer',
+                                        'users.index' => 'Users',
+                                        'users.create' => 'Add User',
+                                        'reports.index' => 'Reports',
+                                    ];
+                                    $routeName = Route::currentRouteName() ?? 'dashboard';
+                                ?>
+                                <strong><?php echo e($pageTitles[$routeName] ?? ucfirst(str_replace('.', ' ', $routeName))); ?></strong>
                                 <span class="muted">Classic workspace for daily sales, stock, and customer operations.</span>
                             </div>
                         </div>
